@@ -8,8 +8,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
+    <script defer src ="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script defer src="./src/index.js"></script>
 </head>
 <body>
+    <header class="header_title">
+        <h1>I choose you!
+        <span>Seattle!</span></h1>
+    </header>
+    <main>
+        <section class="location-title">
+            <text>Seattle</text>
+        </section>
+        <section class=""location-lon-lat">
+            <text>1.1 , 2.2</text>
+        </section>
+        <section class="picture-section">
+            <text>Picture</text>
+        </section>
+        <section class="temperature-section">
+            <div class="temperature-content">
+                <span id="temperature-button">
+                    <span id="">↑</span>
+                    <span id="">↓</span></span>
+                <text id="temperatureNumber">20</text>
+                <small id="temperature-label">F</small>
+            </div>
+        </section>
+        <section class="sky-section">
+            <div class="sky-content">
+                <select id="skySelect">
+                    <option>Sunny</option>
+                    <option>Cloudy</option>
+                    <option>Rainy</option>
+                    <option>Snowy</option>
+                </select>
+                <small id="sky-label">sky</small>
+            </div>
+        </section>
+        <section class="time-and-date">
+            <text>Time and Date</text>
+        </section>
+        <section class="location-reset">
+            <button>Reset</button>
+        </section>
+    </main>
 </body>
+<footer>
+    <text>all images used are from Jed Henry</text>
+</footer>
 </html>

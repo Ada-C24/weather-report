@@ -1,0 +1,73 @@
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(133, 189, 140);
+}
+
+main{
+    display:grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr 5fr 1fr 1fr 1fr;
+    margin: 2rem;
+    padding: 1rem;
+
+    border: 1px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: rgb(230, 226, 148);
+    border-radius: 10px;
+}
+
+.location-title{
+    grid-column: 1/ span 2;
+}
+
+.picture-section{
+    grid-row-start: 2;
+    grid-column:1/ span 3;
+}
+
+.temperature-section{
+    grid-column:1/ span 3;
+}
+
+.sky-section{
+    grid-column:1/ span 3;
+}
+
+.time-and-date{
+    grid-column:1/ span 3;
+}
+
+.location-reset{
+    grid-column:1/ span 3;
+}
+
+.temperature-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+}
+
+.sky-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+}
+
+.time-and-date{
+    place-self: center;
+}
+
+.location-reset{
+    place-self: center;
+}
+
+.picture-section{
+    border-radius: 1px;
+    border-color: black;
+    place-self: center;
+}
