@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+main {
+    width: 400px;
+    background: linear-gradient(to bottom, #f4e4c1 0%, #e8d4a8 100%);
+    border-radius: 20px;
+    border: 12px solid #e3c565;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+    padding: 20px;
+    position: relative;
+}
+
+main::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 2px solid #8b7355;
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.header_title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header_title h1 {
+    font-size: 16px;
+    color: #333;
+    font-weight: normal;
+}
+
+.header_title span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-transform: uppercase;
+    margin-top: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.location-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#headerCityName {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.location-title::after {
+    content: 'HP';
+    font-size: 18px;
+    font-weight: bold;
+    color: #c41e3a;
+    margin-right: 10px;
+}
+
+.location-lon-lat {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #d4af37;
+    font-size: 12px;
+    color: #666;
+}
+
+.picture-section {
+    background-image: url("Pikachu.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    height: 200px;
+    border-radius: 15px;
+    border: 4px solid #8b7355;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.temperature-section {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #d4af37;
+}
+
+.temperature-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#increaseTempControl,
+#decreaseTempControl {
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s;
+}
+
+#increaseTempControl:hover,
+#decreaseTempControl:hover {
+    transform: scale(1.3);
+}
+
+#tempValue {
+    font-size: 48px;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: center;
+}
+
+#tempValue::after {
+    content: '°F';
+    font-size: 24px;
+}
+
+.red { color: #f30000; }
+.orange { color: #ff6b35; }
+.yellow { color: #f0f050; }
+.green { color: #05f651; }
+.teal { color: #35fffc; }
+
+#currentTempButton {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: linear-gradient(to bottom, #ff6b6b, #c92a2a);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+#currentTempButton:hover {
+    background: linear-gradient(to bottom, #ff8787, #e03131);
+}
+
+.sky-section {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #d4af37;
+}
+
+.sky-content {
+    margin-bottom: 10px;
+}
+
+#skySelect {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #8b7355;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    background: white;
+    cursor: pointer;
+}
+
+.garden__content {
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+#sky,
+#landscape {
+    margin: 5px 0;
+}
+
+.time-and-date {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+    border: 2px solid #d4af37;
+    font-size: 12px;
+    color: #666;
+}
+
+.location-reset {
+    display: flex;
+    gap: 10px;
+}
+
+#cityNameInput {
+    flex: 1;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #8b7355;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#cityNameReset {
+    padding: 10px 20px;
+    background: linear-gradient(to bottom, #4dabf7, #228be6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+#cityNameReset:hover {
+    background: linear-gradient(to bottom, #74c0fc, #339af0);
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    opacity: 0.8;
+}

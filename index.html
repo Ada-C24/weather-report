@@ -8,8 +8,56 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
+    <script defer src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script defer src="./src/index.js"></script>
 </head>
 <body>
+    <header class="header_title">
+        <h1>I choose you!
+        <span>Pikachu</span></h1>
+    </header>
+    <main>
+        <section class="location-title">
+            <span id="headerCityName">Seattle</span>
+        </section>
+        <section class="location-lon-lat">
+            Latitude: <b id="latitude">Latitude</b> | 
+            Longitude: <b id="longitude">Longitude</b>
+        </section>
+        <section class="picture-section">
+            <p class="picture_content"></p>
+        </section>
+        <section class="temperature-section">
+            <div class="temperature-content">
+                <span id="increaseTempControl">⬆️</span>
+                <span id="tempValue" class="orange">74</span>
+                <span id="decreaseTempControl">⬇️</span>
+                <button id="cityNameReset" class="city-name__reset-btn">Reset</button>
+            </div>
+        </section>
+        <section class="sky-section">
+            <div class="sky-content">
+                <select id="skySelect">
+                    <option>Sunny</option>
+                    <option>Cloudy</option>
+                    <option>Rainy</option>
+                    <option>Snowy</option>
+                </select>
+            </div>
+            <div id="gardenContent" class="garden__content">
+                <div id="sky">☁️     ☁️   ☁️ ☀️ ☁️  ☁️</div>
+                <div id="landscape">🌸🌿🌼__🌷🌻🌿_☘️🌱_🌻🌷</div>
+            </div>
+        </section>
+        <section class="time-and-date">
+            <p id="currentTime">Time and Date</p>
+        </section>
+        <section class="location">
+            <input type="text" id="cityNameInput" value="Seattle">
+        </section>
+        <section class="location-reset">
+            <button id="currentTempButton">Get Realtime Temperature</button>
+        </section>
+    </main>
 </body>
 </html>
