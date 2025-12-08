@@ -33,5 +33,5 @@ Being able to not work directly together, but still manage to complete a project
 None
 
 ## Signatures
-____May Lee____ & _______________
+____May Lee____ & Amanda Thompson
 Date: ____12/5/2025____
