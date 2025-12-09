@@ -8,8 +8,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
+    <script defer src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script defer src="./src/index.js"></script>
 </head>
 <body>
+    <h1><span id="city">Pompano Beach</span> Weather Report</h1>
+    <form id="weatherCustomizer">
+        <label for="selectedCity">Set City:</label>
+        <input type="text" id="selectedCity">
+        <button type="button" id="updateCity">Update City</button>
+        <button type="reset" id="resetCity">Reset</button>
+        
+        <label>Set Sky:</label>
+        <select id="skySelector">
+            <option value="sunny">Sunny</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rainy">Rainy</option>
+            <option value="snowy">Snowy</option>
+        </select>
+    </form>
+    <div id="weather-report">
+        <div id="skyDisplay">☁️ ☁️ ☁️ ☀️ ☁️ ☁️ ☁️</div>
+        <div class="temperatureContainer">
+            <div id="temperatureContContainer">
+                <div id="temperature">80°</div>
+                <form id="temperatureControls">
+                    <button type="button" id="increaseTemperature">⬆️</button>
+                    <button type="button" id="decreaseTemperature">⬇️</button>
+                </form>
+            </div>    
+        </div>
+        <div id="landscape">🌵__🐍_🦂_🌵🌵__🐍_🏜_🦂</div>
+    </div>
 </body>
 </html>
