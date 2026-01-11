@@ -3,6 +3,14 @@ const state = {
   tempValue: 50,
 };
 
+const renderTemperature = () => {
+  const tempValueContainer = document.querySelector('#tempValue');
+  tempValueContainer.textContent = state.tempValue;
+  changeTempColor();
+  weatherGarden();
+  updateSky();
+};
+
 const increaseTemp = () => {
   state.tempValue += 1;
   const tempValueContainer = document.querySelector('#tempValue');
@@ -30,16 +38,16 @@ const registerEventHandlers = () => {
 
   // Update city name (Wave 3)
   const cityNameInput = document.getElementById('cityNameInput');
-  cityNameInput.addEventListener('input', CityInputInRealTime);
+  cityNameInput.addEventListener('input', cityInputInRealTime);
 
   // Reset button (Wave 6)
   const cityNameResetButton = document.getElementById('cityNameReset');
   cityNameResetButton.addEventListener('click', () => {
     cityNameInput.value = cityNameInput.defaultValue;
-    CityInputInRealTime();
+    cityInputInRealTime();
   });
 
-  CityInputInRealTime();
+  cityInputInRealTime();
 
   // Get current location temp (Wave 4)
   const tempButton = document.getElementById('currentTempButton');
@@ -48,6 +56,9 @@ const registerEventHandlers = () => {
   // Change sky (Wave 5)
   const skySelect = document.getElementById('skySelect');
   skySelect.addEventListener('change', updateSky);
+
+  renderTemperature();
+  getRealTimeTemp();
 };
 
 document.addEventListener('DOMContentLoaded', registerEventHandlers);
@@ -83,9 +94,9 @@ const weatherGarden = () => {
 
   if (temp >= 80) {
     landscapeValueContainer.textContent = '🌵__🐍_🦂_🌵🌵__🐍_🏜_🦂';
-  } else if (temp >= 70) {
-    landscapeValueContainer.textContent = '🌸🌿🌼__🌷🌻🌿_☘️🌱_🌻🌷';
   } else if (temp >= 60) {
+    landscapeValueContainer.textContent = '🌸🌿🌼__🌷🌻🌿_☘️🌱_🌻🌷';
+  } else if (temp >= 40) {
     landscapeValueContainer.textContent = '🌾🌾_🍃_🪨__🛤_🌾🌾🌾_🍃';
   } else {
     landscapeValueContainer.textContent = '🌲🌲⛄️🌲⛄️🍂🌲🍁🌲🌲⛄️🍂🌲';
@@ -114,7 +125,7 @@ const updateSky = () => {
 };
 
 // Change city input in real time
-const CityInputInRealTime = () => {
+const cityInputInRealTime = () => {
   const cityNameInput = document.getElementById('cityNameInput');
   const headerCityName = document.getElementById('headerCityName');
 
@@ -166,8 +177,8 @@ const getRealTimeTemp = () => {
       return findWeatherByLatAndLon(coords.latitude, coords.longitude);
     })
     .then((weatherData) => {
-      const kevin = weatherData.main.temp;
-      const fahrenheit = Math.round((kevin- 273.15) * (9 / 5) + 32);
+      const kelvin = weatherData.main.temp;
+      const fahrenheit = Math.round((kelvin - 273.15) * (9 / 5) + 32);
 
       state.tempValue = fahrenheit;
       document.getElementById('tempValue').textContent = fahrenheit;
